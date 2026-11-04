@@ -1462,14 +1462,11 @@ function drawCrown(W, H) {
   return `<defs><pattern id="hatchA" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0 0 V4.5" stroke="#d8b06a" stroke-width=".55"/></pattern><pattern id="hatchB" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0 V4.5" stroke="#d8b06a" stroke-width=".5"/></pattern><linearGradient id="shadeG"><stop offset="0" stop-color="#fff"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient><mask id="shadeM" maskContentUnits="userSpaceOnUse"><rect width="${W}" height="${H * 1.1}" fill="url(#shadeG)"/></mask></defs>
 <g fill="none" stroke="#d8b06a" stroke-width=".8" stroke-linejoin="round">
 <path d="${body}" fill="url(#hatchA)" stroke="none" mask="url(#shadeM)"/>
-<path d="${band}" fill="url(#hatchB)" stroke="none" opacity=".8"/>
 <path d="${body}"/>
 <path d="${zig(13)}" stroke-dasharray="0 6.5" stroke-linecap="round" stroke-width="2.3"/>
-<path d="M${pt(bTa)} Q${pt(bTk)} ${pt(bTb)}"/><path d="M${pt(inset(bTa, -4))} Q${pt([bTk[0], bTk[1] - 4])} ${pt(inset(bTb, -4))}" stroke-width=".5"/>
 <path d="M${pt(L)} Q${pt(P(50, 106))} ${pt(R)}" stroke-dasharray="0 6" stroke-linecap="round" stroke-width="2" transform="translate(0 -5)"/>
-<path d="${arch(inset(top[0], 9), q(bTa, bTb, bTk, .14), P(17, 60))}" stroke-width=".6"/><path d="${arch(inset(top[4], 9), q(bTa, bTb, bTk, .86), P(83, 60))}" stroke-width=".6"/>
-<path d="M${pt(inset(top[2], 10))} L${pt(P(50, 59))} M${pt(P(50, 69.5))} L${pt(q(bTa, bTb, bTk, .5))}" stroke-width=".6"/>
-${jewel(.1, true)}${jewel(.9, true)}${jewel(.21)}${jewel(.79)}
+<path d="${arch(inset(top[0], 9), q(L, R, P(50, 106), .16), P(17, 62))}" stroke-width=".6"/><path d="${arch(inset(top[4], 9), q(L, R, P(50, 106), .84), P(83, 62))}" stroke-width=".6"/>
+<path d="M${pt(inset(top[2], 10))} L${pt(P(50, 59))} M${pt(P(50, 69.5))} L${pt(q(L, R, P(50, 106), .5))}" stroke-width=".6"/>
 ${orb(top[0])}${orb(top[2], true)}${orb(top[4])}
 </g>`;
 }
