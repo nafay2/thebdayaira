@@ -569,6 +569,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-r
 .balloon{box-shadow:inset -9px -11px 16px rgba(50,0,16,.42),inset 5px 6px 12px rgba(255,255,255,.3)}
 .balloon::before{background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0));transform:rotate(-28deg);height:26%;width:26%}
 @media (max-width:389px){.pills{flex-wrap:nowrap;gap:6px;margin-left:-8px;margin-right:-8px}.pills .pill{font-size:12px;padding:7px 10px;gap:5px;white-space:nowrap}}
+/* ---- the right code: keys dim so the fireworks shine ---- */
+#pad,#hadesHint{transition:opacity .9s}
+#lock.cheer #pad,#lock.cheer #hadesHint{opacity:.12;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1185,10 +1188,17 @@ $('#cdClock').addEventListener('click', () => {
   document.body.appendChild(m); $('.skipLink', m).onclick = () => m.remove();
   keypad($('.dots', m), $('.pad', m), 4, (c, done) => { const ok = c === '5350'; done(ok); if (ok) setTimeout(() => { m.remove(); clearInterval(cdTimer); go('lock'); }, 500); });
 });
-let wrong = 0;
+let wrong = 0, welcomed = false;
+function welcomeShow() { // the right code: the keys go up in light, then rockets fill the sky
+  const W = innerWidth, H = innerHeight, at = (ms, f) => setTimeout(f, ms); $('#lock').classList.add('cheer');
+  $$('#pad .key').forEach((k, i) => { const b = k.getBoundingClientRect(); at(i * 45, () => firework(b.left + b.width / 2, b.top + b.height / 2, .28)); });
+  [[250, .5, .26], [650, .2, .36], [850, .8, .32], [1250, .35, .17], [1450, .68, .2], [1850, .14, .22], [1950, .86, .2], [2050, .5, .33]].forEach(([ms, x, y]) => at(ms, () => rocket(W * x, H * y)));
+  at(3150, () => { firework(W / 2, H * .34, 1.8); confetti(70); });
+  at(3900, () => { go('intro'); $('#lock').classList.remove('cheer'); welcomed = false; });
+}
 keypad($('#dots'), $('#pad'), 4, (c, done) => {
-  const ok = c === '1124'; done(ok);
-  if (ok) { $('#lockMsg').textContent = 'Welcome in, princess'; setTimeout(() => go('intro'), 700); }
+  if (welcomed) return; const ok = c === '1124'; done(ok);
+  if (ok) { welcomed = true; $('#lockMsg').textContent = 'Welcome in, princess'; welcomeShow(); }
   else { wrong++; $('#lockMsg').textContent = ["Hmm, not quite. Try again", "That's not it, princess", "So close. (Not really.)", "Psst. Ask Hades."][(wrong - 1) % 4]; }
 });
 const HINTS = ['Hint: two birthdays, squished into one code. 🎂', 'Just the days, princess. His first, then yours.'];
