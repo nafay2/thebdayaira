@@ -1499,7 +1499,7 @@ function drawMap(anim) {
     b.style.left = x + '%'; b.style.top = y + '%'; b.innerHTML = `<span class="core"></span><small>${label}</small>`; b.setAttribute('aria-label', label + (found.has(id) ? ', found' : ''));
     b.onclick = () => go(id); map.appendChild(b);
   });
-  const crown = $('#crown'); crown.innerHTML = drawCrown(W, H); crown.style.opacity = n === 9 ? '' : (.1 + n * .035).toFixed(3); crown.classList.toggle('full', n === 9);
+  const crown = $('#crown'); crown.innerHTML = ''; crown.style.opacity = n === 9 ? '' : (.1 + n * .035).toFixed(3); crown.classList.toggle('full', n === 9);
   $('#mapLines').innerHTML = `<defs><filter id="lineGlow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` + lines;
   // the light running along the lines waits until everything has connected
   const mp = $('#mapPulse'); mp.innerHTML = pulses; mp.classList.remove('wait');
